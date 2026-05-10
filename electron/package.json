@@ -1,0 +1,71 @@
+{
+  "name": "wedding-wallpaper",
+  "productName": "Wedding Wallpaper",
+  "version": "0.1.0",
+  "description": "A handcrafted animated wallpaper, gifted with love.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ..",
+    "package:win": "node package-win.js"
+  },
+  "build": {
+    "appId": "com.wedding.wallpaper",
+    "productName": "Wedding Wallpaper",
+    "directories": {
+      "output": "../dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "../src/**/*",
+      "../assets/videos/**/*",
+      "../preview.png"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "asarUnpack": [
+      "**/node_modules/electron-as-wallpaper/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.entertainment"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Wedding Wallpaper"
+    }
+  },
+  "optionalDependencies": {
+    "electron-as-wallpaper": "^1.0.8"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}

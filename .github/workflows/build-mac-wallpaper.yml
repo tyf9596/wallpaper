@@ -1,0 +1,47 @@
+name: Build mac-wallpaper native module
+
+# 触发：手动 OR 改动 native 源码时自动跑
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'electron/native/mac-wallpaper/**'
+      - '.github/workflows/build-mac-wallpaper.yml'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    name: Build (darwin-${{ matrix.arch }})
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        working-directory: electron/native/mac-wallpaper
+        run: npm install --no-audit --no-fund
+
+      - name: Build native module (${{ matrix.arch }})
+        working-directory: electron/native/mac-wallpaper
+        run: |
+          npx node-gyp rebuild --arch=${{ matrix.arch }}
+          mkdir -p prebuilds/darwin-${{ matrix.arch }}
+          cp build/Release/mac-wallpaper.node prebuilds/darwin-${{ matrix.arch }}/mac-wallpaper.node
+          file prebuilds/darwin-${{ matrix.arch }}/mac-wallpaper.node
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-wallpaper-darwin-${{ matrix.arch }}
+          path: electron/native/mac-wallpaper/prebuilds/darwin-${{ matrix.arch }}/mac-wallpaper.node
+          if-no-files-found: error
+          retention-days: 30

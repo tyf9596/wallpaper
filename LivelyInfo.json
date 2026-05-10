@@ -1,0 +1,15 @@
+{
+  "AppVersion": "2.0.0.0",
+  "Title": "Wedding Wallpaper",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.gif",
+  "Desc": "Animated anime-style wallpaper. Hague canal scene with couple idle + occasional lean-and-look-back action.",
+  "Author": "tianyufei9596",
+  "License": "Personal",
+  "Type": 1,
+  "FileName": "src/index.html",
+  "Contact": "",
+  "Tags": ["Anime", "Cute", "Romance", "Relaxing"],
+  "IsAbsolutePath": false,
+  "Arguments": ""
+}

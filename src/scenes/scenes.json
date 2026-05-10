@@ -1,0 +1,49 @@
+{
+  "default": "hague",
+  "homeSceneId": "hague",
+  "scenes": {
+    "hague": {
+      "name": "海牙 · The Hague",
+      "idle":  "../assets/videos/hague_idle.mp4",
+      "actions": {
+        "lean_lookback": {
+          "video": "../assets/videos/lean_lookback.mp4",
+          "weight": 1
+        },
+        "hug": {
+          "video": "../assets/videos/hug.mp4",
+          "weight": 1
+        },
+        "leavefly": {
+          "video": "../assets/videos/hague_leavefly.mp4",
+          "weight": 1
+        }
+      }
+    },
+    "hongkong": {
+      "name": "香港 · Hong Kong",
+      "idle":  "../assets/videos/hongkong_idle.mp4",
+      "actions": {
+        "seeeachother": {
+          "video": "../assets/videos/hongkong_seeeachother.mp4",
+          "weight": 1
+        }
+      }
+    },
+    "washonton": {
+      "name": "华盛顿 · Washington",
+      "idle":  "../assets/videos/washonton.mp4",
+      "actions": {}
+    }
+  },
+  "transitions": {
+    "hague->hongkong":   "../assets/videos/hague_to_hongkong.mp4",
+    "hongkong->hague":   "../assets/videos/hongkong_to_hague.mp4",
+    "hague->washonton":  "../assets/videos/hague_to_washonton.mp4",
+    "washonton->hague":  "../assets/videos/washonton_to_hague.mp4"
+  },
+  "actionSchedule": {
+    "minIntervalSec": 45,
+    "maxIntervalSec": 75
+  }
+}

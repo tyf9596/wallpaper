@@ -1,0 +1,19 @@
+{
+  "name": "mac-wallpaper",
+  "version": "0.1.0",
+  "description": "Set Electron BrowserWindow to macOS desktop wallpaper level (NSWindow.level = kCGDesktopWindowLevel)",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [ "darwin" ],
+  "scripts": {
+    "build": "node-gyp rebuild",
+    "build:arm64": "node-gyp rebuild --arch=arm64",
+    "build:x64": "node-gyp rebuild --arch=x64"
+  },
+  "dependencies": {
+    "node-addon-api": "^7.0.0"
+  }
+}

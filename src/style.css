@@ -1,0 +1,125 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: #0e0e12;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  overflow: hidden;
+  user-select: none;
+  /* 浏览器预览时鼠标可见；Electron 壁纸模式下系统会接管鼠标显示 */
+  cursor: default;
+}
+/* 真壁纸模式（Electron 注入 body class）才隐藏鼠标 */
+body.wallpaper { cursor: none; }
+body.wallpaper #worldHomeBtn { cursor: pointer; }
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0e0e12;
+}
+
+#idleVid, #actionVid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#idleVid {
+  z-index: 1;
+  opacity: 1;
+}
+
+#actionVid {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+#actionVid.show { opacity: 1; }
+
+/* World / Home 按钮 —— 右上角悬浮，低调半透明 */
+#worldHomeBtn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 26px;
+  line-height: 56px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  pointer-events: auto;
+  padding: 0;
+}
+#worldHomeBtn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  background: rgba(0, 0, 0, 0.55);
+}
+#worldHomeBtn:active {
+  transform: scale(0.95);
+}
+#worldHomeBtn.disabled {
+  opacity: 0.2;
+  pointer-events: none;
+  cursor: default;
+}
+#worldHomeBtn::before {
+  content: attr(data-icon);
+}
+
+/* dev 面板 */
+#devPanel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0,0,0,0.78);
+  color: #fff;
+  font-size: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  z-index: 200;
+  display: none;
+  font-family: ui-monospace, SF Mono, Consolas, monospace;
+  line-height: 1.7;
+  min-width: 240px;
+}
+body.debug #devPanel { display: block; }
+body.debug { cursor: default; }
+
+#devPanel button {
+  margin: 2px 4px 2px 0;
+  padding: 4px 10px;
+  font-size: 11px;
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 3px;
+  cursor: pointer;
+}
+#devPanel button:hover { background: #444; }
+#devPanel button.primary {
+  background: #2c5; color: #000; border-color: #2c5;
+}
+#devPanel .status {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #444;
+  opacity: 0.85;
+}
+#devPanel .row { display: flex; justify-content: space-between; gap: 10px; }
+#devPanel .row span:last-child { color: #6cf; }

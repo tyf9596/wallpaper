@@ -1,0 +1,34 @@
+# 构建产物 / 依赖
+node_modules/
+dist/
+electron/dist/
+electron/build/icon-test/
+
+# 本地构建工具（Node 20 portable，太大且 Win-only）
+.build_tools/
+
+# 敏感：新人真实照片，不上传公网
+assets/reference/
+
+# 旧资产（弃用，不再需要）
+assets/cities/
+assets/couple/
+
+# 中间产物 / 临时文件
+.temp_frames/
+preview.gif
+
+# 原生模块本地编译产物（GH Actions 会重新编译）
+electron/native/mac-wallpaper/build/
+electron/native/mac-wallpaper/node_modules/
+
+# 编辑器 / 系统 / 工具
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.claude/
+
+# 不上传"使用说明"草稿（每次打包动态生成）
+dist/**/使用说明.txt

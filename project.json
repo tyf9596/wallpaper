@@ -1,0 +1,12 @@
+{
+  "title": "Wedding Wallpaper",
+  "description": "Animated anime-style wallpaper for a wedding gift. Hague canal scene with the couple in idle and occasional lean-and-look-back action.",
+  "type": "web",
+  "file": "src/index.html",
+  "preview": "preview.png",
+  "tags": ["Anime", "Cute", "Romance", "Relaxing"],
+  "visibility": "private",
+  "general": {
+    "properties": {}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "wedding-wallpaper",
+  "productName": "Wedding Wallpaper",
+  "version": "0.1.0",
+  "description": "A handcrafted animated wallpaper, gifted with love.",
+  "main": "electron/main.js",
+  "private": true
+}
